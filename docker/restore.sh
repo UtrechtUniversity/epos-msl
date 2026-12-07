@@ -69,8 +69,8 @@ echo "Clearing MSL-API caches ..."
 docker exec mslapi_web /bin/bash -c "cd /var/www/msl_api && php artisan optimize:clear"
 docker exec mslapi_web /bin/bash -c "cd /var/www/msl_api && php artisan config:cache"
 
-echo "Restarting MSL-API queue worker ..."
-docker exec mslapi_web /bin/bash -c "cd /var/www/msl_api && php artisan queue:restart"
+echo "Terminate and restarting MSL-API queue worker ..."
+docker exec mslapi_web /bin/bash -c "cd /var/www/msl_api && php artisan horizon:terminate"
 
 echo "Setting up MSL-API database ..."
 echo "$RESET_MSLAPI_DB" | docker exec -i -e MSLAPI_DB_PASSWORD mslapi_db \

@@ -154,14 +154,16 @@ You should now be able to login to the admin panel.
 
 ### Restarting the queue processor
 
-After changing settings in the MSL-API .env file, please reload the configuration an restart the queue worker:
+After changing settings in the MSL-API .env file, please reload the configuration and terminate horizon:
 
 ```bash
 docker exec -it mslapi_web /bin/bash
 cd /var/www/msl_api
 sudo -u www-data php artisan config:cache
-sudo -u www-data php artisan queue:restart
+sudo -u www-data php artisan horizon:terminate
 ```
+
+Supervisor will make sure that Horizon restarts, including the new configuration.
 
 ### Sending a test email
 

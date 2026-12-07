@@ -160,12 +160,10 @@ fi
 
 ## Run main process
 if [ "$MSLAPI_ROLE" == "QUEUE_WORKER" ]
-then while true
-     do echo "Starting MSL-API queue worker ..."
-	sudo -u www-data /usr/bin/php${PHP_VERSION}  /var/www/msl_api/artisan queue:work  --rest=1 --tries=3 --timeout=300
-	sleep 3
-	echo "Restarting queue worker after exit..."
-     done
+then
+echo "Starting MSL-API queue worker with schedule ..."
+	cp /var/www/msl-api-supervisord-queueworker-only.conf /etc/supervisor/conf.d/mslapi.conf
+     /usr/bin/supervisord    
 elif [ "$MSLAPI_ROLE" == "WEBSERVER" ]
 then echo "Starting web server using supervisord ..."
      cp /var/www/msl-api-supervisord-webserver-only.conf /etc/supervisor/conf.d/mslapi.conf
