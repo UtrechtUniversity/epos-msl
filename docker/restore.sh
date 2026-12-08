@@ -70,7 +70,7 @@ docker exec mslapi_web /bin/bash -c "cd /var/www/msl_api && php artisan optimize
 docker exec mslapi_web /bin/bash -c "cd /var/www/msl_api && php artisan config:cache"
 
 echo "Restarting MSL-API queue worker ..."
-docker exec mslapi_web /bin/bash -c "cd /var/www/msl_api && php artisan queue:restart"
+docker exec mslapi_web /bin/bash -c "cd /var/www/msl_api && php artisan horizon"
 
 echo "Setting up MSL-API database ..."
 echo "$RESET_MSLAPI_DB" | docker exec -i -e MSLAPI_DB_PASSWORD mslapi_db \
