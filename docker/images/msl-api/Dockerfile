@@ -109,13 +109,15 @@ RUN chmod +x /msl-api-entrypoint.sh
 RUN cd /var/www && \
     git clone https://github.com/utrechtUniversity/msl_api &&  \
     cd msl_api && \
-    git checkout "$MSL_API_VERSION" && \
+    git checkout feature/MSL-33_Use_horizon_laravel && \
     chown -R www-data:www-data .
 USER www-data
 ADD msl-api.env /var/www/msl_api/.env
 ADD php.ini /etc/php/${PHP_VERSION}/fpm/php.ini
 ADD supervisord.conf /var/www/msl-api-supervisord.conf
 ADD supervisord-webserver-only.conf /var/www/msl-api-supervisord-webserver-only.conf
+ADD supervisord-queueworker-only.conf /var/www/msl-api-supervisord-queueworker-only.conf
+
 RUN cd /var/www/msl_api && \
     /usr/bin/php${PHP_VERSION} /usr/local/bin/composer2 install --no-dev && \
     source /var/www/.nvm/nvm.sh  && \
