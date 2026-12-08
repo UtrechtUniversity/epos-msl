@@ -109,7 +109,7 @@ RUN chmod +x /msl-api-entrypoint.sh
 RUN cd /var/www && \
     git clone https://github.com/utrechtUniversity/msl_api &&  \
     cd msl_api && \
-    git checkout feature/MSL-33_Use_horizon_laravel && \
+    git checkout "$MSL_API_VERSION" && \
     chown -R www-data:www-data .
 USER www-data
 ADD msl-api.env /var/www/msl_api/.env
